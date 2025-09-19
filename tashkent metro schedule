@@ -1,0 +1,80 @@
+flask
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+metro_lines = {
+    "Chilonzor Line": [
+        "Chashtepa", "Uzgarish", "Sergeli", "Yangihayot", "Chinor",
+        "Olmazor", "Chilonzor", "Mirzo Ulug’bek", "Novza", "Milliy Bog’",
+        "Xalqlar Do‘stligi", "Paxtakor", "Mustaqillik Maydoni",
+        "Amir Temur Xiyoboni", "Hamid Olimjon", "Pushkin", "Buyuk Ipak Yo‘li"
+    ],
+    "Uzbekistan Line": [
+        "Beruniy", "Tinchlik", "Chorsu", "Gafur G’ulom", "Alisher Navoi",
+        "O’zbekiston", "Kosmonavtlar", "Oybek", "Toshkent",
+        "Mashinasozlar", "Do‘stlik"
+    ],
+    "Yunusobod Line": [
+        "Shahriston", "Bodomzor", "Minor", "Abdulla Qodiriy",
+        "Yunus Rajabiy", "Ming Orik", "Turkiston", "Yunusobod"
+    ],
+    "Circle Line": [
+        "Do‘stlik‑2", "Kuylyuk", "Kipchak", "Yangiabad", "Qipchoq",
+        "Texnopark", "Olmazor", "Matonat", "Qiyot", "Tolariq",
+        "Khanabad", "Quruvchilar", "Turon"
+    ]
+}
+
+@app.route('/')
+def home():
+    return render_template("index.html", lines=metro_lines.keys())
+
+@app.route('/line', methods=['POST'])
+def show_line():
+    selected_line = request.form['line']
+    stations = metro_lines[selected_line]
+    return render_template("line.html", line=selected_line, stations=stations)
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=3000)
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tashkent Metro Schedule</title>
+</head>
+<body>
+    <h1>Select a Metro Line</h1>
+    <form action="/line" method="post">
+        <select name="line">
+            {% for line in lines %}
+                <option value="{{ line }}">{{ line }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Show Stations</button>
+    </form>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ line }} Stations</title>
+</head>
+<body>
+    <h1>{{ line }}</h1>
+    <ul>
+        {% for station in stations %}
+            <li>{{ station }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/">← Back</a>
+</body>
+</html>
+#!/bin/bash
+pip install -r requirements.txt
+python3 main.py
+{
+  "scripts": {
+    "start": "bash glitch-start.sh"
+  }
+}
